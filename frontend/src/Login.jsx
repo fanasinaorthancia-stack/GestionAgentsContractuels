@@ -2,8 +2,9 @@
 import { useState } from 'react';
 import './Login.css';
 
-const API_URL = 'http://localhost:3000/auth/login';
-const REGISTER_API_URL = 'http://localhost:3000/auth/register';
+const BASE_URL = import.meta.env.VITE_API_URL ?? 'http://localhost:3000';
+const API_URL = `${BASE_URL}/auth/login`;
+const REGISTER_API_URL = `${BASE_URL}/auth/register`;
 
 function Login({ onLogin }) {
   const [email, setEmail] = useState('');

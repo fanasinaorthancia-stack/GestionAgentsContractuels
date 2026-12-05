@@ -3,16 +3,18 @@ import { useEffect, useState } from 'react';
 import './App.css';
 import Login from './Login';
 
-const API = 'http://localhost:3000/agents-contractuels';
-const ZAP_API = 'http://localhost:3000/zaps';
-const CONTRAT_API = 'http://localhost:3000/contrats';
-const DOCUMENT_API = 'http://localhost:3000/documents';
-const DIPLOME_API = 'http://localhost:3000/diplomes';
-const AFFECTATION_API = 'http://localhost:3000/affectations';
-const SITUATION_API = 'http://localhost:3000/situations-administratives';
-const HISTORIQUE_API = 'http://localhost:3000/historique-actions';
-const NOTIFICATIONS_API = 'http://localhost:3000/notifications';
-const UTILISATEURS_API = 'http://localhost:3000/utilisateurs';
+const API_URL = import.meta.env.VITE_API_URL ?? 'http://localhost:3000';
+
+const API = `${API_URL}/agents-contractuels`;
+const ZAP_API = `${API_URL}/zaps`;
+const CONTRAT_API = `${API_URL}/contrats`;
+const DOCUMENT_API = `${API_URL}/documents`;
+const DIPLOME_API = `${API_URL}/diplomes`;
+const AFFECTATION_API = `${API_URL}/affectations`;
+const SITUATION_API = `${API_URL}/situations-administratives`;
+const HISTORIQUE_API = `${API_URL}/historique-actions`;
+const NOTIFICATIONS_API = `${API_URL}/notifications`;
+const UTILISATEURS_API = `${API_URL}/utilisateurs`;
 
 const initialForm = {
   matricule: '',
@@ -240,7 +242,7 @@ const [editingDiplome, setEditingDiplome] = useState(null);
 async function loadArchivedZaps() {
   try {
     const response = await apiFetch(
-      'http://localhost:3000/zaps/archived'
+      `${API_URL}/zaps/archived`
     );
 
     if (!response.ok) {
@@ -258,7 +260,7 @@ async function loadArchivedZaps() {
 async function loadEtablissements() {
   try {
     const response = await apiFetch(
-      'http://localhost:3000/etablissements'
+      `${API_URL}/etablissements`
     );
 
     if (!response.ok) {
@@ -277,7 +279,7 @@ async function loadEtablissements() {
 async function loadArchivedEtablissements() {
   try {
     const response = await apiFetch(
-      'http://localhost:3000/etablissements/archived'
+      `${API_URL}/etablissements/archived`
     );
 
     if (!response.ok) {
@@ -873,8 +875,8 @@ async function saveZap(e) {
 
   try {
     const url = editingZapId
-      ? `http://localhost:3000/zaps/${editingZapId}`
-      : 'http://localhost:3000/zaps';
+      ? `${API_URL}/zaps/${editingZapId}`
+      : `${API_URL}/zaps`;
 
     const response = await apiFetch(url, {
       method: editingZapId ? 'PUT' : 'POST',
@@ -962,7 +964,7 @@ async function archiveZap(id) {
 
   try {
     const response = await apiFetch(
-      `http://localhost:3000/zaps/${id}/archive`,
+      `${API_URL}/zaps/${id}/archive`,
       { method: 'PATCH' }
     );
 
@@ -989,7 +991,7 @@ async function unarchiveZap(id) {
 
   try {
     const response = await apiFetch(
-      `http://localhost:3000/zaps/${id}/unarchive`,
+      `${API_URL}/zaps/${id}/unarchive`,
       { method: 'PATCH' }
     );
 
@@ -1018,7 +1020,7 @@ async function archiveEtablissement(id) {
 
   try {
     const response = await apiFetch(
-      `http://localhost:3000/etablissements/${id}/archive`,
+      `${API_URL}/etablissements/${id}/archive`,
       { method: 'PATCH' }
     );
 
@@ -1045,7 +1047,7 @@ async function unarchiveEtablissement(id) {
 
   try {
     const response = await apiFetch(
-      `http://localhost:3000/etablissements/${id}/unarchive`,
+      `${API_URL}/etablissements/${id}/unarchive`,
       { method: 'PATCH' }
     );
 
@@ -1103,8 +1105,8 @@ async function saveEtablissement(e) {
 
   try {
     const url = editingEtablissementId
-      ? `http://localhost:3000/etablissements/${editingEtablissementId}`
-      : 'http://localhost:3000/etablissements';
+      ? `${API_URL}/etablissements/${editingEtablissementId}`
+      : `${API_URL}/etablissements`;
 
     const response = await apiFetch(url, {
       method: editingEtablissementId ? 'PUT' : 'POST',
