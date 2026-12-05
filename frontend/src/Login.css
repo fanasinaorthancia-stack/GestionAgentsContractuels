@@ -1,0 +1,234 @@
+.login-page {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  background: #eef2f8;
+}
+
+.login-card {
+  width: 100%;
+  max-width: 430px;
+  padding: 35px;
+  background: white;
+  border-radius: 16px;
+  box-shadow: 0 10px 35px rgba(0, 0, 0, 0.08);
+}
+
+.login-logo {
+  width: 65px;
+  height: 65px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto 20px;
+  border-radius: 15px;
+  background: #173f75;
+  color: white;
+  font-weight: bold;
+}
+
+.login-card h1,
+.login-card p {
+  text-align: center;
+}
+
+.login-card h1 {
+  margin-bottom: 8px;
+  color: #172b4d;
+}
+
+.login-card p {
+  color: #718096;
+  margin-bottom: 28px;
+}
+
+.login-card label {
+  display: block;
+  margin: 15px 0 8px;
+  font-weight: 600;
+}
+
+.login-card input {
+  width: 100%;
+  padding: 13px;
+  border: 1px solid #dce2ea;
+  border-radius: 8px;
+  outline: none;
+}
+
+.login-card input:focus {
+  border-color: #2563a6;
+}
+
+.login-password {
+  display: flex;
+  gap: 8px;
+}
+
+.login-password input {
+  flex: 1;
+  min-width: 0;
+}
+
+.login-password button {
+  border: 1px solid #dce2ea;
+  background: white;
+  border-radius: 8px;
+  padding: 0 12px;
+  cursor: pointer;
+}
+
+.login-submit {
+  width: 100%;
+  margin-top: 25px;
+  padding: 14px;
+  border: none;
+  border-radius: 8px;
+  background: #173f75;
+  color: white;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.login-submit:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.login-error {
+  padding: 10px;
+  color: #b42318;
+  background: #feeceb;
+  border-radius: 8px;
+  font-size: 14px;
+}
+
+.login-footer {
+  margin-top: 25px;
+  text-align: center;
+  color: #8792a2;
+  font-size: 12px;
+}
+
+/* Liens Mot de passe oublié et Créer un compte */
+.login-links {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  margin-top: 18px;
+}
+
+.login-links button {
+  border: none;
+  background: none;
+  color: #2563a6;
+  font-size: 13px;
+  cursor: pointer;
+  padding: 5px 0;
+}
+
+.login-links button:hover {
+  text-decoration: underline;
+}
+
+/* Formulaire de création de compte */
+.register-form {
+  margin-top: 20px;
+}
+
+.register-form label {
+  display: block;
+  margin: 15px 0 8px;
+  font-weight: 600;
+}
+
+.register-form input {
+  width: 100%;
+  padding: 13px;
+  border: 1px solid #dce2ea;
+  border-radius: 8px;
+  outline: none;
+}
+
+.register-form input:focus {
+  border-color: #2563a6;
+}
+
+.register-message {
+  margin-top: 15px;
+  padding: 10px;
+  border-radius: 8px;
+  font-size: 14px;
+  text-align: center;
+}
+
+.register-message.success {
+  color: #166534;
+  background: #dcfce7;
+}
+
+.register-message.error {
+  color: #b42318;
+  background: #feeceb;
+}
+
+.register-back {
+  display: block;
+  margin: 18px auto 0;
+  border: none;
+  background: none;
+  color: #2563a6;
+  cursor: pointer;
+}
+
+.register-message.info {
+  color: #1d4ed8;
+  background: #eff6ff;
+}
+
+/* Formulaire d'inscription */
+.register-form {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  gap: 0;
+}
+
+.register-form label {
+  display: block;
+  width: 100%;
+  text-align: left;
+  margin: 12px 0 6px;
+  font-size: 14px;
+}
+
+.register-form input {
+  display: block;
+  width: 100%;
+  box-sizing: border-box;
+  padding: 13px;
+  margin: 0;
+}
+
+/* Réduire le titre Créer un compte */
+.login-card h1 {
+  font-size: 25px;
+}
+
+/* Bouton inscription */
+.register-form .login-submit {
+  display: block;
+  width: 100%;
+  margin-top: 22px;
+}
+
+.register-form .login-submit {
+  margin-top: 20px;
+}
+
+.register-back {
+  font-size: 14px;
+}
